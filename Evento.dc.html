@@ -64,13 +64,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <sc-if value="{{ ev }}" hint-placeholder-val="{{ false }}">
     <section style="max-width:1000px;margin:0 auto;padding:40px 20px 80px;width:100%;box-sizing:border-box;flex:1">
       <a href="Eventos.dc.html" style="font-family:var(--font-body);font-size:var(--text-sm);text-decoration:none">← Todos os eventos</a>
-      <image-slot id="evento-hero-{{ ev.id }}" shape="rounded" radius="20" placeholder="Foto do evento" style="width:100%;aspect-ratio:16/7;margin-top:20px"></image-slot>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px;margin-top:32px">
         <div style="display:flex;flex-direction:column;gap:16px">
-          <x-import component-from-global-scope="VinColoDesignSystem_84af61.Badge" hint-size="auto,22px" tone="warm" style="align-self:flex-start">{{ ev.dataFmt }} · {{ ev.hora }}</x-import>
+          <x-import component-from-global-scope="VinColoDesignSystem_84af61.Badge" hint-size="auto,22px" tone="warm" style="align-self:flex-start">Evento</x-import>
           <h1 style="margin:0;font-family:var(--font-display);font-size:var(--text-2xl);color:var(--text-heading)">{{ ev.titulo }}</h1>
           <p style="margin:0;font-family:var(--font-body);font-size:var(--text-base);color:var(--text-body);line-height:var(--leading-normal)">{{ ev.descricao }}</p>
-          <span style="font-family:var(--font-body);font-size:var(--text-base);color:var(--text-muted)">📍 {{ ev.local }}</span>
+          <span style="font-family:var(--font-body);font-size:var(--text-base);color:var(--text-muted)">{{ ev.localFmt }}</span>
         </div>
 
         <sc-if value="{{ ev.isUpcoming }}" hint-placeholder-val="{{ true }}">
@@ -95,7 +94,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
         <sc-if value="{{ !ev.isUpcoming }}" hint-placeholder-val="{{ false }}">
         <div style="background:var(--surface-sunken);border-radius:var(--radius-md);padding:26px;align-self:start">
-          <p style="margin:0;font-family:var(--font-body);font-size:var(--text-sm);color:var(--text-muted)">Este evento já aconteceu. Fique de olho na <a href="Eventos.dc.html">agenda de próximos eventos</a>.</p>
+          <p style="margin:0;font-family:var(--font-body);font-size:var(--text-sm);color:var(--text-muted)">Veja também os <a href="Eventos.dc.html">outros eventos em que a Vinicolo esteve presente</a>.</p>
         </div>
         </sc-if>
       </div>
@@ -124,9 +123,10 @@ class Component extends DCLogic {
       const id = window.location.hash.replace('#', '') || m.EVENTOS[0].id;
       const found = m.EVENTOS.find(e => e.id === id);
       if (!found) { this.setState({ notFound: true }); return; }
-      const ev = { ...found, dataFmt: fmtData(found.data), precoFmt: found.preco ? fmtBRL(found.preco) : '', isUpcoming: found.status === 'upcoming' };
+      const ev = { ...found, localFmt: found.local ? '📍 ' + found.local : '', precoFmt: found.preco ? fmtBRL(found.preco) : '', isUpcoming: found.status === 'upcoming' };
       this.setState({ ev });
       document.title = `${ev.titulo} — Vinicolo`;
+      if (!ev.data) return;
       const ld = document.createElement('script');
       ld.type = 'application/ld+json';
       ld.text = JSON.stringify({
