@@ -64,6 +64,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <sc-if value="{{ ev }}" hint-placeholder-val="{{ false }}">
     <section style="max-width:1000px;margin:0 auto;padding:40px 20px 80px;width:100%;box-sizing:border-box;flex:1">
       <a href="Eventos.dc.html" style="font-family:var(--font-body);font-size:var(--text-sm);text-decoration:none">← Todos os eventos</a>
+      <sc-if value="{{ ev.temFotos }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:20px;padding-bottom:8px">
+          <sc-for list="{{ ev.galeria }}" as="foto" hint-placeholder-count="3">
+            <img src="{{ foto.src }}" alt="{{ foto.alt }}" loading="lazy" style="height:420px;max-width:88%;width:auto;object-fit:cover;border-radius:16px;scroll-snap-align:start;flex:0 0 auto">
+          </sc-for>
+        </div>
+      </sc-if>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px;margin-top:32px">
         <div style="display:flex;flex-direction:column;gap:16px">
           <x-import component-from-global-scope="VinColoDesignSystem_84af61.Badge" hint-size="auto,22px" tone="warm" style="align-self:flex-start">Evento</x-import>
@@ -123,7 +130,7 @@ class Component extends DCLogic {
       const id = window.location.hash.replace('#', '') || m.EVENTOS[0].id;
       const found = m.EVENTOS.find(e => e.id === id);
       if (!found) { this.setState({ notFound: true }); return; }
-      const ev = { ...found, localFmt: found.local ? '📍 ' + found.local : '', precoFmt: found.preco ? fmtBRL(found.preco) : '', isUpcoming: found.status === 'upcoming' };
+      const ev = { ...found, galeria: (found.fotos || []).map(src => ({ src, alt: found.titulo })), temFotos: !!(found.fotos && found.fotos.length), localFmt: found.local ? '📍 ' + found.local : '', precoFmt: found.preco ? fmtBRL(found.preco) : '', isUpcoming: found.status === 'upcoming' };
       this.setState({ ev });
       document.title = `${ev.titulo} — Vinicolo`;
       if (!ev.data) return;
