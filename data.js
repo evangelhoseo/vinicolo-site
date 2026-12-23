@@ -1,6 +1,7 @@
 export const EVENTOS = [
   {
     id: "e01", status: "past",
+    fotos: ["assets/eventos/e01-1.jpg", "assets/eventos/e01-2.jpg", "assets/eventos/e01-3.jpg", "assets/eventos/e01-4.jpg", "assets/eventos/e01-5.jpg"],
     titulo: "Vinho e Pizza — Mercado Mineiro",
     local: "Mercado Mineiro, Centro de Cordeiro, RJ",
     descricao: "Noites de degustação harmonizada de pizzas e vinhos, com diversos temas. A ideia é sempre harmonizar cada sabor de pizza com um vinho específico, inclusive as pizzas doces.",
@@ -13,6 +14,7 @@ export const EVENTOS = [
   },
   {
     id: "e03", status: "past",
+    fotos: ["assets/eventos/e03-1.jpg", "assets/eventos/e03-2.jpg", "assets/eventos/e03-3.jpg", "assets/eventos/e03-4.jpg", "assets/eventos/e03-5.jpg", "assets/eventos/e03-6.jpg"],
     titulo: "Festival do Bacalhau",
     local: "Duas Barras, RJ",
     descricao: "Participação no Festival do Bacalhau de Duas Barras-RJ entre os anos de 2015 e 2017.",
