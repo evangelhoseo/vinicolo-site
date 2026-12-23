@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- seo:inicio -->
 <title>Eventos e degustações — Vinicolo</title>
-<meta name="description" content="Degustações, jantares harmonizados e eventos da Vinicolo em Cordeiro, RJ. Veja datas, vagas e como se inscrever.">
+<meta name="description" content="Degustações, jantares harmonizados e eventos da Vinicolo em Cordeiro, RJ. Veja onde já estivemos.">
 <link rel="canonical" href="https://vinicolo.com.br/Eventos.dc.html">
 <link rel="icon" href="assets/logo-symbol-positiva.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Vinicolo">
 <meta property="og:title" content="Eventos e degustações — Vinicolo">
-<meta property="og:description" content="Degustações, jantares harmonizados e eventos da Vinicolo em Cordeiro, RJ. Veja datas, vagas e como se inscrever.">
+<meta property="og:description" content="Degustações, jantares harmonizados e eventos da Vinicolo em Cordeiro, RJ. Veja onde já estivemos.">
 <meta property="og:url" content="https://vinicolo.com.br/Eventos.dc.html">
 <meta property="og:image" content="https://vinicolo.com.br/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -43,7 +43,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <script src="_ds/vin-colo-design-system-84af6143-e906-4176-9ce6-01943ac4ff38/_ds_bundle.js"></script>
   <script src="./image-slot.js"></script>
   <title>Eventos e degustações — Vinicolo</title>
-  <meta name="description" content="Degustações, jantares harmonizados e eventos da Vinicolo em Cordeiro, RJ. Veja datas, vagas e como se inscrever.">
+  <meta name="description" content="Degustações, jantares harmonizados e eventos da Vinicolo em Cordeiro, RJ. Veja onde já estivemos.">
   <style>
     body { margin: 0; background: var(--surface-page); }
     a { color: var(--text-link); }
@@ -61,34 +61,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     </div>
   </section>
 
-  <section style="max-width:1200px;margin:0 auto;padding:56px 20px 20px;width:100%;box-sizing:border-box">
-    <h2 style="margin:0 0 28px;font-family:var(--font-display);font-size:var(--text-xl);color:var(--text-heading)">Próximos eventos</h2>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px">
-      <sc-for list="{{ upcoming }}" as="ev" hint-placeholder-count="2">
-        <div id="{{ ev.id }}" style="background:var(--surface-card);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:26px;display:flex;flex-direction:column;gap:12px;scroll-margin-top:100px">
-          <x-import component-from-global-scope="VinColoDesignSystem_84af61.Badge" hint-size="auto,22px" tone="warm" style="align-self:flex-start">{{ ev.dataFmt }} · {{ ev.hora }}</x-import>
-          <h3 style="margin:0;font-family:var(--font-display);font-size:var(--text-lg);color:var(--text-heading)">{{ ev.titulo }}</h3>
-          <p style="margin:0;font-family:var(--font-body);font-size:var(--text-sm);color:var(--text-body);line-height:var(--leading-snug)">{{ ev.descricao }}</p>
-          <span style="font-family:var(--font-body);font-size:var(--text-sm);color:var(--text-muted)">📍 {{ ev.local }}</span>
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:6px;gap:10px;flex-wrap:wrap">
-            <div style="display:flex;flex-direction:column">
-              <span style="font-family:var(--font-body);font-size:var(--text-sm);font-weight:600;color:var(--brand-primary)">{{ ev.vagasRestantes }} de {{ ev.vagas }} vagas</span>
-              <span style="font-family:var(--font-display);font-size:var(--text-md);font-weight:700;color:var(--text-heading)">{{ ev.precoFmt }}</span>
-            </div>
-            <x-import component-from-global-scope="VinColoDesignSystem_84af61.Button" hint-size="auto,44px" variant="primary" size="md" onClick="{{ ev.inscrever }}">Inscrever-se</x-import>
-          </div>
-        </div>
-      </sc-for>
-    </div>
-  </section>
-
-  <section style="max-width:1200px;margin:0 auto;padding:56px 20px 80px;width:100%;box-sizing:border-box;flex:1">
-    <h2 style="margin:0 0 28px;font-family:var(--font-display);font-size:var(--text-xl);color:var(--text-heading)">Eventos anteriores</h2>
+    <section style="max-width:1200px;margin:0 auto;padding:56px 20px 80px;width:100%;box-sizing:border-box;flex:1">
+    <h2 style="margin:0 0 28px;font-family:var(--font-display);font-size:var(--text-xl);color:var(--text-heading)">Onde já estivemos</h2>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px">
       <sc-for list="{{ past }}" as="ev" hint-placeholder-count="2">
         <a id="{{ ev.id }}" href="Evento.dc.html#{{ ev.id }}" style="text-decoration:none;display:flex;flex-direction:column;gap:12px;scroll-margin-top:100px">
-          <image-slot id="evt-past-{{ ev.id }}" shape="rounded" radius="16" placeholder="Foto do evento" style="width:100%;aspect-ratio:16/10"></image-slot>
-          <span style="font-family:var(--font-body);font-size:var(--text-xs);font-weight:700;letter-spacing:var(--tracking-wide);text-transform:uppercase;color:var(--text-muted)">{{ ev.dataFmt }}</span>
+          <span style="font-family:var(--font-body);font-size:var(--text-xs);font-weight:700;letter-spacing:var(--tracking-wide);text-transform:uppercase;color:var(--text-muted)">{{ ev.localFmt }}</span>
           <h3 style="margin:0;font-family:var(--font-display);font-size:var(--text-md);color:var(--text-heading)">{{ ev.titulo }}</h3>
           <p style="margin:0;font-family:var(--font-body);font-size:var(--text-sm);color:var(--text-body);line-height:var(--leading-snug)">{{ ev.descricao }}</p>
         </a>
@@ -118,12 +96,11 @@ class Component extends DCLogic {
   renderVals() {
     const withFmt = this.state.events.map(e => ({
       ...e,
-      dataFmt: fmtData(e.data),
+      localFmt: e.local ? '📍 ' + e.local : '',
       precoFmt: e.preco ? fmtBRL(e.preco) : '',
       inscrever: () => { window.location.href = `Evento.dc.html#${e.id}`; },
     }));
     return {
-      upcoming: withFmt.filter(e => e.status === 'upcoming'),
       past: withFmt.filter(e => e.status === 'past'),
     };
   }
