@@ -85,7 +85,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <p style="margin:0;font-family:var(--font-body);font-size:var(--text-md);color:var(--accent-blue);line-height:var(--leading-normal);max-width:480px">Vinhos de qualidade e preço justo, com informação real sobre uva, região e safra — para quem tem curiosidade de descobrir o novo, não só de seguir rótulo.</p>
         <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:8px">
           <button onClick="{{ goToLoja }}" style="height:52px;padding:0 28px;border-radius:var(--radius-pill);border:none;cursor:pointer;background:var(--accent-warm);color:#fff;font-family:var(--font-body);font-weight:var(--weight-semibold);font-size:var(--text-md)">Ver nossos vinhos</button>
-          <button onClick="{{ goToEventos }}" style="height:52px;padding:0 28px;border-radius:var(--radius-pill);border:1.5px solid var(--color-bege-champagne);cursor:pointer;background:transparent;color:var(--color-bege-champagne);font-family:var(--font-body);font-weight:var(--weight-semibold);font-size:var(--text-md)">Próximos eventos</button>
+          <button onClick="{{ goToEventos }}" style="height:52px;padding:0 28px;border-radius:var(--radius-pill);border:1.5px solid var(--color-bege-champagne);cursor:pointer;background:transparent;color:var(--color-bege-champagne);font-family:var(--font-body);font-weight:var(--weight-semibold);font-size:var(--text-md)">Nossos eventos</button>
         </div>
       </div>
       <image-slot id="home-hero" src="assets/hero-loja.png" shape="rounded" radius="24" placeholder="Foto da loja ou da sala de degustação" style="width:100%;aspect-ratio:4/3"></image-slot>
@@ -131,14 +131,12 @@ class Component extends DCLogic {
   componentDidMount() {
     import('./data.js').then(m => {
       this.setState({
-        events: m.EVENTOS.filter(e => e.status === 'upcoming').slice(0, 2).map(e => ({ ...e, dataFmt: fmtDataCurta(e.data) })),
       });
     });
   }
 
   renderVals() {
     return {
-      events: this.state.events,
       goToLoja: () => { window.open('https://loja.intelivino.com.br/vinicolo', '_blank', 'noopener'); },
       goToEventos: () => { window.location.href = 'Eventos.dc.html'; },
     };
