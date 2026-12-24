@@ -8,6 +8,7 @@ export const EVENTOS = [
   },
   {
     id: "e02", status: "past",
+    fotos: ["assets/eventos/e02-1.jpg", "assets/eventos/e02-2.jpg", "assets/eventos/e02-3.jpg", "assets/eventos/e02-4.jpg", "assets/eventos/e02-5.jpg"],
     titulo: "Confraria do Hani",
     local: "Hani Restaurante, Cordeiro, RJ",
     descricao: "Encontro para degustação orientada de vinhos e espumantes, com análise técnica (visual, olfativa e gustativa), harmonizada com os pratos do Hani Restaurante.",
@@ -21,24 +22,28 @@ export const EVENTOS = [
   },
   {
     id: "e04", status: "past",
+    fotos: ["assets/eventos/e04-1.jpg", "assets/eventos/e04-2.jpg", "assets/eventos/e04-3.jpg", "assets/eventos/e04-4.jpg", "assets/eventos/e04-5.jpg"],
     titulo: "Expo Cordeiro",
     local: "Cordeiro, RJ",
     descricao: "Participação na Exposição Agropecuária de Cordeiro-RJ, a mais antiga e tradicional do Brasil, de 2017 em diante.",
   },
   {
     id: "e05", status: "past",
+    fotos: ["assets/eventos/e05-1.jpg", "assets/eventos/e05-2.jpg", "assets/eventos/e05-4.jpg", "assets/eventos/e05-5.jpg"],
     titulo: "Descobrindo Vinhos Brasileiros",
     local: "",
     descricao: "Degustação técnica com apresentação de vinhos brasileiros de vinícolas de pequeno e médio porte, acompanhada de jantar harmonizado.",
   },
   {
     id: "e06", status: "past",
+    fotos: ["assets/eventos/e06-1.jpg", "assets/eventos/e06-2.jpg", "assets/eventos/e06-3.jpg", "assets/eventos/e06-4.jpg", "assets/eventos/e06-5.jpg"],
     titulo: "Aniversários da Loja",
     local: "",
     descricao: "Registros de comemorações de alguns aniversários da loja, de 2016 em diante, com lançamento de vinhos, cervejas personalizadas, jantares e mais.",
   },
   {
     id: "e07", status: "past",
+    fotos: ["assets/eventos/e07-1.jpg", "assets/eventos/e07-2.jpg", "assets/eventos/e07-3.jpg", "assets/eventos/e07-4.jpg", "assets/eventos/e07-5.jpg"],
     titulo: "Visitação a Vinícolas",
     local: "",
     descricao: "Registros de visitas a diversas vinícolas em diferentes regiões.",
